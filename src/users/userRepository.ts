@@ -17,7 +17,8 @@ export const userRepository = {
   },
 
   findByUsername(username: string): User | undefined {
-    return users.find((u) => u.username === username);
+    const normalized = username.toLowerCase();
+    return users.find((u) => u.username.toLowerCase() === normalized);
   },
 
   create(data: Omit<User, "id">): User {
