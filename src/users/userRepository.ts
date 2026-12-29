@@ -26,6 +26,13 @@ export const userRepository = {
     return user;
   },
 
+  updateEmail(id: number, email: string): User {
+    const index = users.findIndex((u) => u.id === id);
+    if (index === -1) throw new Error(`User ${id} not found`);
+    users[index] = { ...users[index], email };
+    return users[index];
+  },
+
   // Повертає сховище до початкових даних. Використовується в тестах.
   reset(): void {
     users = SEED_USERS.map((u) => ({ ...u }));
