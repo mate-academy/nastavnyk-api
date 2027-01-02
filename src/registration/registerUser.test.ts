@@ -36,4 +36,36 @@ describe("registerUser", () => {
       "Email already registered",
     );
   });
+
+  it.each(["abc", "a".repeat(20)])("accepts a username of allowed length: %s", (username) => {
+    expect(registerUser({ ...validInput, username })).toMatchObject({ username });
+  });
+
+  it.each(["ab", "a".repeat(21), "new-user", "new user", "користувач", " new_user "])(
+    "rejects an invalid username: %j",
+    (username) => {
+      expect(() => registerUser({ ...validInput, username })).toThrow(
+        expect.objectContaining({
+          code: "INVALID_INPUT",
+          fields: { username: expect.any(Array) },
+        }),
+      );
+    },
+  );
+
+  it.each(["John_Doe", "john_doe", "OLENA_M"])(
+    "rejects a username that is already taken: %s",
+    (username) => {
+      expect(() => registerUser({ ...validInput, username })).toThrow(
+        expect.objectContaining({
+          code: "USERNAME_TAKEN",
+          message: "Username already taken",
+        }),
+      );
+    },
+  );
+
+  it("keeps the username case as entered", () => {
+    expect(registerUser({ ...validInput, username: "New_User" }).username).toBe("New_User");
+  });
 });
